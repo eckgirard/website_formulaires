@@ -1,0 +1,18 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}<title>Mon Blog TOTO</title>{% endblock %}
+
+{% block content %}
+
+    <a href="{% url 'blog-post-create' %}">Ajouter un article</a>
+
+    {% for post in posts %}
+        <h1>Voici mes articles</h1>
+        <a href="{% url 'blog-post' slug=post.slug %}">
+            <h3>{{ post.title }}</h3>
+        </a>
+
+        <p>{{ post.content|truncatewords:20|striptags|safe }}</p>
+    {% endfor %}
+
+{% endblock %}
