@@ -1,0 +1,41 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}<title>{{ post.title }} - Mon Blog</title>{% endblock %}
+
+{% block content %}
+
+    <article>
+        <h1>{{ post.title }}</h1>
+        
+        <div class="post-meta">
+            {% if post.author %}
+                <p><strong>Auteur :</strong> {{ post.author.username }}</p>
+            {% endif %}
+            
+            {% if post.date %}
+                <p><strong>Date :</strong> {{ post.date|date:"d F Y" }}</p>
+            {% endif %}
+            
+            {% if post.category.all %}
+                <p><strong>Catégories :</strong>
+                    {% for category in post.category.all %}
+                        {{ category.name }}{% if not forloop.last %}, {% endif %}
+                    {% endfor %}
+                </p>
+            {% endif %}
+        </div>
+
+        <div class="post-description">
+            <p><em>{{ post.description }}</em></p>
+        </div>
+
+        <div class="post-content">
+            {{ post.content|safe|linebreaks }}
+        </div>
+    </article>
+
+    <div class="navigation">
+        <a href="{% url 'blog-index' %}">← Retour à la liste des articles</a>
+    </div>
+
+{% endblock %}

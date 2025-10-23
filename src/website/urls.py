@@ -14,12 +14,14 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 import os
+
+
 print(">>> URLConf chargé depuis:", __file__)
 from django.http import HttpResponse
 from django.contrib import admin
 from django.urls import path
 
-from blog.views import BlogIndexView, blog_post, blog_post_create, blog_posts
+from src.blog.views import BlogIndexView, BlogPostDetailView, BlogPostCreateView, blog_post_detail
 from website.views import home, HomeView
 
 
@@ -28,8 +30,8 @@ urlpatterns = [
     # path("ping/", lambda r: HttpResponse("pong")),
     path('about/', HomeView.as_view(title="A propos du site"), name="about"),
     path('admin/', admin.site.urls),
-    path('blog/', blog_posts, name="blog-index"),
-    path('blog/create/', blog_post_create, name="blog-post-create"),
-    path("blog/<str:slug>/", blog_post, name="blog-post"),
-    path('article/', blog_post, name="blog-post"),
+    path('blog/', BlogIndexView.as_view(), name="blog-index"),
+    path('blog/create/', BlogPostCreateView.as_view(), name="blog-post-create"),
+    path("blog/<str:slug>/", BlogPostDetailView.as_view(), name="blog-post"),
+    path('article/', BlogPostDetailView.as_view(), name="blog-post"),
 ]

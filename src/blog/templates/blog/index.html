@@ -6,13 +6,22 @@
 
     <a href="{% url 'blog-post-create' %}">Ajouter un article</a>
 
-    {% for post in posts %}
-        <h1>Voici mes articles</h1>
-        <a href="{% url 'blog-post' slug=post.slug %}">
-            <h3>{{ post.title }}</h3>
-        </a>
+    <h1>Voici mes articles</h1>
+    {% if posts %}
+        {% for post in posts %}
+            {% if post.slug %}
+                <a href="{% url 'blog-post' slug=post.slug %}">
+                    <h3>{{ post.title }}</h3>
+                </a>
 
-        <p>{{ post.content|truncatewords:20|striptags|safe }}</p>
-    {% endfor %}
+                 <p>{{ post.content|truncatewords:20|striptags|safe }}</p>
+             {% else %}
+                 <h3>{{ post.title }} (slug manquant)</h3>
+                <p>{{ post.content|truncatewords:20|striptags|safe }}</p>
+            {% endif %}
+        {% endfor %}
+    {% else %}
+        <p>Aucun article pour le moment. Cliquez sur "Ajouter un article" pour en créer un.</p>
+    {% endif %}
 
 {% endblock %}

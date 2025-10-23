@@ -3,9 +3,10 @@ from datetime import datetime
 from django.http import HttpResponse, HttpResponseRedirect
 from django.shortcuts import render, get_object_or_404, redirect
 from django.views import View
-from django.views.generic import TemplateView, ListView
+from django.views.generic import TemplateView, ListView, DetailView, CreateView
 
-from website.forms import SignupForm, BlogPostForm
+from website.forms import SignupForm
+from blog.forms import BlogPostForm
 from blog.models import BlogPost
 
 
@@ -19,11 +20,22 @@ class HomeView(TemplateView):
         return context
 
 class BlogIndexView(ListView):
-    queryset = BlogPost.objects.all()
     # model = BlogPost
-    # queryset = BlogPost.objects.filter(published=True)
+    queryset = BlogPost.objects.filter(published=False)
     template_name = "blog/index.html"
     context_object_name = "posts"
+
+class BlogPostDetailView(DetailView):
+    model = BlogPost
+    template_name = "blog/DetailView.html"
+    context_object_name = "post"
+
+class BlogPostCreateView(CreateView):
+    model = BlogPost
+    template_name = "blog/create_post.html"
+    # fields = ["title", "date", "published", "author", "category", "description"]
+    form_class = BlogPostForm
+
 
 def home(request):
     return render(request,"index.html", {"title": "MON SUPER SITE"})
@@ -84,6 +96,6 @@ def blog_post_create(request):
     return render(request, "blog/post.html", {"form": form})
 
 def blog_post_detail(request, slug):
-    post = get_object_or_404(BlogPost, slug=slug, published=True)
+    post = get_object_or_404(BlogPost, slug=slug, published=False)
     return render(request, "blog/detail.html", {"post": post})
 

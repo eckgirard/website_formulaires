@@ -1,0 +1,10 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}<title>{{ post.title }}</title>{% endblock %}
+
+{% block content %}
+    <a href="{% url 'blog-index' %}">Retour au sommaire</a>
+
+    <h1>{{ post.title }}</h1>
+    <p>{{ post.content|safe }}</p>
+{% endblock %}

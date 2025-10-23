@@ -1,0 +1,16 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}<title xmlns="http://www.w3.org/1999/html">Créer un article</title>{% endblock %}
+
+{% block content %}
+
+<a href="{% url 'blog-index' %}">Retour au sommaire</a>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type="submit" value="Créer">
+    <input type="reset" value="Annuler">
+</form>
+
+{% endblock %}
