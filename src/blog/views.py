@@ -2,6 +2,7 @@
 from datetime import datetime
 from django.http import HttpResponse, HttpResponseRedirect
 from django.shortcuts import render, get_object_or_404, redirect
+from django.urls import reverse_lazy, reverse
 from django.views import View
 from django.views.generic import TemplateView, ListView, DetailView, CreateView
 
@@ -35,6 +36,16 @@ class BlogPostCreateView(CreateView):
     template_name = "blog/create_post.html"
     # fields = ["title", "date", "published", "author", "category", "description"]
     form_class = BlogPostForm
+    success_url = reverse_lazy("blog-index")
+
+
+    def form_valid(self, form):
+        if self.request.user.is_authenticated:
+            form.instance.author = self.request.user
+
+        form.instance.published = True
+
+        return super().form_valid(form)
 
 
 def home(request):
